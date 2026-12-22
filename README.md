@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/banner.svg" alt="MONK OS — Your World. Your System. Your Control." width="100%"/></p>
+
 # MONK OS
 
 ### YOUR WORLD. YOUR SYSTEM. YOUR CONTROL.
@@ -15,6 +17,10 @@ kernel (6.8 series)** to a working **BusyBox shell** directly in your
 browser using WebAssembly x86 emulation (v86). No installation, no
 dual-boot, no server: the whole system runs client-side on your device,
 and closing the tab leaves your machine untouched.
+
+## Boot Terminal
+
+<p align="center"><img src="assets/boot-terminal.svg" alt="MONK OS boot terminal animation" width="100%"/></p>
 
 ## Features
 
@@ -40,6 +46,8 @@ and closing the tab leaves your machine untouched.
   terminal input with ready command buttons.
 
 ## Technology
+
+<p align="center"><img src="assets/architecture.svg" alt="MONK OS architecture: User to Browser to WASM emulation to Linux kernel to BusyBox shell" width="100%"/></p>
 
 ```text
 User → Web Browser → WASM x86 Emulation (v86) → Linux Kernel 6.8
