@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MONK OS — A Browser-Powered Linux Experience</title>
+<meta name="description" content="MONK OS is a browser-powered Linux environment. Boot a real Linux kernel and BusyBox shell directly in your browser — no installation, runs entirely on your device.">
+<meta name="theme-color" content="#050609">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MONK OS — A Browser-Powered Linux Experience">
+<meta property="og:description" content="Your world. Your system. Your control. A real Linux kernel and terminal, live in your browser. No install.">
+<meta property="og:site_name" content="MONK OS">
+<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://monk-os-eight.vercel.app/assets/logo.webp">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/emulator.css">
+</head>
+<body>
+<canvas class="matrix-rain matrix-left" id="matrixLeft" aria-hidden="true"></canvas>
+<canvas class="matrix-rain matrix-right" id="matrixRight" aria-hidden="true"></canvas>
+<header class="nav">
+  <div class="nav-in">
+<a class="logo logo-lockup" href="/" aria-label="Digital Monk — MONK OS home">
+      <span class="logo-frame"><img src="assets/logo-sm.webp" alt="Digital Monk original logo" width="320" height="344"></span>
+      <span class="logo-text"><small>DIGITAL MONK</small><strong>MONK <b>OS</b></strong></span>
+    </a>
+    <nav class="nav-tabs" aria-label="Primary">
+      <a href="/" class="active" data-nav="home">HOME</a>
+      <a href="#boot-terminal" data-nav="boot" class="js-boot-terminal">BOOT TERMINAL</a>
+      <a href="https://digital-monk-six.vercel.app" target="_blank" rel="noopener">PORTFOLIO</a>
+    </nav>
+    <div class="sound-ctl">
+      <button id="soundToggle" type="button" aria-pressed="true" title="Toggle sound">SOUND ON</button>
+      <input id="vol" type="range" min="0" max="100" value="60" aria-label="Sound volume">
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero hero-cine" id="home">
+  <canvas id="heroCanvas" aria-hidden="true"></canvas>
+  <div class="hero-vignette" aria-hidden="true"></div>
+  <div class="wrap hero-cine-in">
+    <div class="monk-stage" id="monkStage">
+      <div class="monk-halo" aria-hidden="true"></div>
+      <div class="orbit-ring orbit-a" aria-hidden="true"></div>
+      <div class="orbit-ring orbit-b" aria-hidden="true"></div>
+      <div class="orbit-ring orbit-c" aria-hidden="true"></div>
+      <div class="monk-art glitch-art" id="monkArt">
+        <img class="hero-logo" src="assets/logo.webp" alt="Digital Monk — original hooded monk artwork" width="640" height="688" fetchpriority="high">
+        <span class="monk-scan" aria-hidden="true"></span>
+      </div>
+      <span class="stage-corner tl" aria-hidden="true"></span><span class="stage-corner tr" aria-hidden="true"></span>
+      <span class="stage-corner bl" aria-hidden="true"></span><span class="stage-corner br" aria-hidden="true"></span>
+    </div>
+    <p class="hero-kicker"><span></span>A DIGITAL MONK CREATION<span></span></p>
+    <h1 class="glitch" data-text="MONK OS">MONK <span class="grad">OS</span></h1>
+    <p class="tagline">YOUR WORLD. YOUR SYSTEM. YOUR CONTROL.</p>
+    <p class="hero-desc">A real Linux kernel and BusyBox shell, booted live inside your browser. No installation, no simulation — press enter and watch the genuine boot output, then run real commands.</p>
+    <div class="btns hero-btns">
+      <button class="btn btn-primary magnetic js-launch glitch-btn" type="button">▶ ENTER MONK OS</button>
+      <a class="btn btn-boot magnetic js-boot-terminal" href="#boot-terminal">⌁ BOOT TERMINAL</a>
+      <a class="btn btn-ghost magnetic" href="/explore.html">EXPLORE</a>
+    </div>
+    <div class="hero-stats">
+      <div><b>Linux 6.8</b><span>Real kernel</span></div>
+      <div><b>BusyBox</b><span>Shell &amp; tools</span></div>
+      <div><b>Zero</b><span>Installation</span></div>
+      <div><b>100%</b><span>Client-side</span></div>
+    </div>
+  </div>
+  <div class="scroll-hint">SCROLL</div>
+</section>
+
+<!-- BOOT TERMINAL -->
+<section class="preview-sec boot-sec" id="boot-terminal">
+  <div class="wrap">
+    <p class="eyebrow reveal">MONK OS // Boot Terminal</p>
+    <h2 class="reveal">WATCH THE SYSTEM <span class="grad">COME ALIVE.</span></h2>
+    <p class="lead reveal">This terminal connects to the actual emulator. Click boot and a real Linux kernel starts inside this frame, landing you at a working BusyBox shell — type real commands like <code>uname -a</code>, <code>ls</code> and <code>cat /proc/cpuinfo</code>. Until you boot, the console below plays a labelled visual simulation of a typical startup. MONK OS today is terminal-first; a graphical desktop is on the roadmap, not something we pretend already exists.</p>
+    <div class="frame term-frame reveal">
+      <div class="frame-bar">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="frame-label">MONK OS // BOOT TERMINAL</span>
+        <span class="boot-status" id="bootStatus" data-state="idle"><i></i><b id="bootStatusText">STANDBY — NOT BOOTED</b></span>
+        <div class="frame-ctl">
+          <button type="button" id="enterFullBtn" class="enter-full" hidden>▶ ENTER MONK OS</button>
+          <button type="button" id="previewFullscreen">Fullscreen</button>
+          <button type="button" id="previewMute">Sound</button>
+          <button type="button" id="previewReplay">Reboot</button>
+        </div>
+      </div>
+      <div id="previewBox">
+        <div class="preview-idle" id="previewIdle">
+          <div class="sim-console" aria-hidden="true">
+            <div class="sim-head"><span>VISUAL SIMULATION — BOOT TO RUN THE REAL SYSTEM</span><i></i></div>
+            <pre class="sim-lines" id="simLines"></pre>
+            <div class="sim-cursor-line"><span class="sim-prompt">monk-os:~#</span><span class="sim-caret"></span></div>
+          </div>
+          <div class="boot-actions">
+            <button class="btn btn-primary glitch-btn" type="button" id="previewBoot">▶ BOOT TERMINAL HERE</button>
+            <button class="btn btn-ghost js-launch" type="button">▶ ENTER MONK OS — FULL SCREEN</button>
+          </div>
+          <p style="color:var(--silver);font-size:.88rem">Nothing downloads until you click. First boot fetches about 13&nbsp;MB, then the real kernel output replaces this simulation.</p>
+        </div>
+      </div>
+    </div>
+    <p class="preview-note reveal">ENTER MONK OS and BOOT TERMINAL start the same single running system — boot here, then jump full-screen without rebooting. Keyboard works on desktop; on mobile use the on-screen input after booting.</p>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="wrap">
+    <p class="eyebrow reveal">Core Features</p>
+    <h2 class="reveal">A real system, <span class="grad">not a simulation</span></h2>
+    <p class="lead reveal">Every claim below is something you can verify yourself within a minute of booting.</p>
+    <div class="grid grid-3">
+      <article class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><circle class="spin" cx="12" cy="12" r="8" stroke-dasharray="4 3"/><circle cx="12" cy="12" r="2.6"/></svg></div>
+        <h3>01 — Browser-Powered Linux</h3>
+        <p>An actual Linux 6.8 kernel boots in your tab and hands you a working shell. Check it yourself with <code>uname -a</code> and <code>dmesg</code> — this is the genuine kernel, not a themed imitation.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon v"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4" class="blink"/></svg></div>
+        <h3>02 — Real Kernel, Real Boot</h3>
+        <p>Watch genuine kernel messages stream past as the machine powers on, then land at a root shell. No staged animation — the boot output you see is the system actually starting.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon m"><svg viewBox="0 0 24 24"><path class="float" d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></div>
+        <h3>03 — Terminal Access</h3>
+        <p>Dozens of classic Unix tools ship in the image — <code>grep</code>, <code>sed</code>, <code>awk</code>, <code>find</code>, <code>tar</code>, <code>vi</code> and more — ready the moment the shell appears.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon v"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M3 10h18" class="blink"/></svg></div>
+        <h3>04 — Application Ecosystem</h3>
+        <p>Dozens of BusyBox applications ship in the image — editor, archiver, network tools, monitors and more. Browse them on the Explore page, then run them for real.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path class="float" d="M12 3v10m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg></div>
+        <h3>05 — Virtual File Management</h3>
+        <p>Create, edit, move and organise files with the same shell commands used on real Linux servers. The filesystem lives inside the running system — close the tab and your own machine is untouched.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon m"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4" class="blink"/></svg></div>
+        <h3>06 — Portable Experience</h3>
+        <p>Your Linux travels with a link — phone, tablet or PC. Everything runs locally in your browser; nothing you type in the shell is sent to a server. Private by design.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- USE CASES -->
+<section id="use-cases" style="background:var(--obsidian)">
+  <div class="wrap">
+    <p class="eyebrow reveal">Use Cases</p>
+    <h2 class="reveal">One system, <span class="grad">many worlds</span></h2>
+    <div class="grid grid-5">
+      <article class="card reveal"><div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/></svg></div><h3>Digital Workstation</h3><p>A focused, distraction-free Linux workspace that opens in any modern browser tab.</p></article>
+      <article class="card reveal"><div class="icon v"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h14v16H6a2 2 0 00-2 2z"/><path d="M4 19a2 2 0 012-2h14"/></svg></div><h3>Linux Learning</h3><p>Learn real commands on a real kernel with zero setup and zero risk to your own machine.</p></article>
+      <article class="card reveal"><div class="icon m"><svg viewBox="0 0 24 24"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6"/></svg></div><h3>Developer Playground</h3><p>Test shell scripts, pipelines and text tools in a clean, disposable Linux environment.</p></article>
+      <article class="card reveal"><div class="icon v"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path class="spin" d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div><h3>Portable Environment</h3><p>Your Linux travels with a link. Any computer with a browser becomes your machine.</p></article>
+      <article class="card reveal"><div class="icon"><svg viewBox="0 0 24 24"><path class="float" d="M12 3l2.5 6L21 10l-5 4.5L17.5 21 12 17.5 6.5 21 8 14.5 3 10l6.5-1z"/></svg></div><h3>Technology Exploration</h3><p>See WebAssembly emulation and a real kernel working together — computing, reimagined.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ARCHITECTURE -->
+<section id="technology">
+  <div class="wrap">
+    <p class="eyebrow reveal">Technology</p>
+    <h2 class="reveal">How MONK OS <span class="grad">actually works</span></h2>
+    <p class="lead reveal">No magic, no mock-ups. A WebAssembly x86 emulator runs a genuine Linux kernel image, which boots to a BusyBox shell — entirely inside your browser.</p>
+    <div class="arch reveal" role="img" aria-label="Architecture: user, web browser, WebAssembly x86 emulation, Linux kernel, BusyBox shell, commands and tools">
+      <div class="arch-node"><div class="dot"></div><b>USER</b><span>You, at the keyboard</span></div><div class="arch-arrow">→</div>
+      <div class="arch-node"><div class="dot"></div><b>WEB BROWSER</b><span>Any modern browser</span></div><div class="arch-arrow">→</div>
+      <div class="arch-node"><div class="dot"></div><b>WASM X86 EMULATION</b><span>Virtual PC in WebAssembly</span></div><div class="arch-arrow">→</div>
+      <div class="arch-node"><div class="dot"></div><b>LINUX KERNEL</b><span>Real kernel 6.8 boots</span></div><div class="arch-arrow">→</div>
+      <div class="arch-node"><div class="dot"></div><b>BUSYBOX SHELL</b><span>Login-free root shell</span></div><div class="arch-arrow">→</div>
+      <div class="arch-node"><div class="dot"></div><b>COMMANDS &amp; TOOLS</b><span>grep, vi, tar &amp; more</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SYSTEM EXPERIENCE + WHY -->
+<section style="background:var(--obsidian)">
+  <div class="wrap split">
+    <div class="reveal">
+      <p class="eyebrow">System Experience</p>
+      <h2>Boot. Type. <span class="grad">It's alive.</span></h2>
+      <p class="lead">From click to shell in seconds. Watch the kernel initialise, then take control of a real system prompt.</p>
+      <ul class="checks">
+        <li><span><b>Real boot sequence</b> — genuine kernel messages, not an animation.</span></li>
+        <li><span><b>Instant shell access</b> — straight to a BusyBox prompt, no login wall.</span></li>
+        <li><span><b>Explore the filesystem</b> — <code>/proc</code>, <code>/etc</code>, <code>/bin</code> and beyond.</span></li>
+        <li><span><b>Roadmap, honestly labelled</b> — a graphical desktop is a future aspiration; today MONK OS is proudly terminal-first.</span></li>
+      </ul>
+    </div>
+    <div class="panel reveal" aria-label="Example terminal session">
+      <div class="term">MONK OS — booting Linux 6.8 …
+[    0.000000] Linux version 6.8.0
+[    1.204311] Run /init as init process
+
+Welcome to MONK OS
+~ # whoami
+root
+~ # ls /
+bin  dev  etc  proc  root  sys  usr
+~ # echo "your world, your system"
+your world, your system
+~ # █</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split">
+    <div class="panel reveal">
+      <h3 style="margin-bottom:14px">The Digital Monk philosophy</h3>
+      <p style="color:var(--silver)">MONK OS is built on a simple belief: powerful technology should be open to anyone with a browser. No expensive hardware, no complicated installation, no gatekeeping — just curiosity and a link. It is a creation of Digital Monk, built to learn, explore and share what computing can become.</p>
+    </div>
+    <div class="reveal">
+      <p class="eyebrow">Why MONK OS</p>
+      <h2>Computing without <span class="grad">the barriers</span></h2>
+      <ul class="checks">
+        <li><span><b>Zero setup</b> — if you can open a website, you can run Linux.</span></li>
+        <li><span><b>Zero risk</b> — experiment freely; your real system is never touched.</span></li>
+        <li><span><b>Zero tracking of your session</b> — commands run locally on your device.</span></li>
+        <li><span><b>Honest by default</b> — we claim only what the system verifiably does today.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- COMPATIBILITY -->
+<section style="background:var(--obsidian)">
+  <div class="wrap">
+    <p class="eyebrow reveal">Compatibility</p>
+    <h2 class="reveal">Runs where <span class="grad">you already are</span></h2>
+    <p class="lead reveal">MONK OS works in modern Chrome, Edge, Firefox and Safari. The first launch downloads about 13&nbsp;MB of system image. A desktop or laptop gives the best experience; on mobile it works too, just slower, and a hardware keyboard helps.</p>
+    <div class="compat">
+      <article class="card reveal"><div class="big">Chrome</div><p>Best performance</p></article>
+      <article class="card reveal"><div class="big">Edge</div><p>Fully supported</p></article>
+      <article class="card reveal"><div class="big">Firefox</div><p>Fully supported</p></article>
+      <article class="card reveal"><div class="big">Safari</div><p>Modern versions</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="cta">
+  <div class="wrap">
+    <p class="eyebrow reveal">Begin</p>
+    <h2 class="reveal">READY TO ENTER YOUR <span class="grad">DIGITAL WORLD?</span></h2>
+    <p class="lead reveal" style="margin:0 auto">One click. A real Linux kernel. Your commands, your control.</p>
+    <div class="btns reveal">
+      <button class="btn btn-primary magnetic js-launch glitch-btn" type="button">▶ ENTER MONK OS</button>
+      <a class="btn btn-ghost magnetic" href="/explore.html">EXPLORE THE TOOLS</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+<a class="logo logo-lockup foot-lockup" href="/" aria-label="Digital Monk — MONK OS home">
+      <span class="logo-frame"><img src="assets/logo-sm.webp" alt="Digital Monk original logo" width="320" height="344"></span>
+      <span class="logo-text"><small>DIGITAL MONK</small><strong>MONK <b>OS</b></strong></span>
+    </a>
+        <p style="color:var(--silver);margin-top:12px;letter-spacing:.2em;font-size:.75rem;font-weight:800">A DIGITAL MONK CREATION</p>
+        <p style="color:var(--silver);margin-top:6px">Developer: RiTik JhA</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="/">HOME</a>
+        <a href="#boot-terminal" class="js-boot-terminal">BOOT TERMINAL</a>
+        <a href="/explore.html">EXPLORE</a>
+        <a href="#" class="js-launch">ENTER MONK OS</a>
+        <a href="https://digital-monk-six.vercel.app" target="_blank" rel="noopener">PORTFOLIO</a>
+        <a href="https://github.com/mrdigitalmonk" target="_blank" rel="noopener">GITHUB</a>
+      </nav>
+    </div>
+    <small>© <span id="year">2026</span> MONK OS · A Digital Monk Creation · Developer: RiTik JhA<br>
+    Open-source components used under BSD, LGPL and GPL licences — see LICENSES.txt</small>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" defer></script>
+<script src="js/sound.js" defer></script>
+<script src="js/hero.js" defer></script>
+<script src="js/emulator.js" defer></script>
+<script src="js/matrix.js" defer></script>
+<script src="js/site.js" defer></script>
+</body>
+</html>

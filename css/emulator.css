@@ -1,0 +1,736 @@
+/*
+ * MONK OS — emulator module styles (overlay, preview frame, launch page).
+ * Self-contained: every class is monk-emu__ / monk-launch__ prefixed and
+ * colours fall back to local values if css/site.css defines no variables.
+ */
+
+:root {
+  --monk-emu-bg: #000000;
+  --monk-emu-panel: #0a0e13;
+  --monk-emu-panel-2: #0e141c;
+  --monk-emu-line: rgba(125, 211, 252, 0.18);
+  --monk-emu-text: #e6f1f8;
+  --monk-emu-muted: #8fa6b8;
+  --monk-emu-accent: #22d3ee;
+  --monk-emu-gold: #f5c451;
+  --monk-emu-green: #4ade80;
+  --monk-emu-red: #f87171;
+  --monk-emu-mono: ui-monospace, "Cascadia Mono", "JetBrains Mono", Consolas,
+    "Liberation Mono", Menlo, monospace;
+}
+
+/* ================= emulator shell ================= */
+
+.monk-emu {
+  position: relative;
+  background: var(--monk-emu-bg);
+  color: var(--monk-emu-text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.monk-emu *,
+.monk-emu *::before,
+.monk-emu *::after { box-sizing: border-box; }
+
+.monk-emu--overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  height: 100dvh;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+.monk-emu--overlay.monk-emu--in { opacity: 1; }
+
+.monk-emu:fullscreen { height: 100%; overflow: auto; background: #000; }
+#previewBox:fullscreen { background: #000; overflow: auto; padding: 12px; }
+
+.monk-emu--preview {
+  border: 1px solid var(--monk-emu-line);
+  border-radius: 14px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(0, 0, 0, 0.6),
+    0 0 42px rgba(34, 211, 238, 0.10);
+}
+
+.monk-emu__stage {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+.monk-emu--preview .monk-emu__stage { height: auto; }
+
+.monk-emu__main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 400px);
+  gap: 14px;
+  padding: 14px;
+}
+.monk-emu__main--no-term { grid-template-columns: minmax(0, 1fr); }
+.monk-emu--preview .monk-emu__main {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  padding: 10px;
+}
+
+/* ================= VGA screen ================= */
+
+.monk-emu__screen-wrap {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.monk-emu__screen {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: #000;
+  border: 1px solid var(--monk-emu-line);
+  border-radius: 10px;
+  overflow: auto;
+  outline: none;
+  cursor: text;
+  box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.9),
+    0 0 28px rgba(34, 211, 238, 0.07);
+}
+.monk-emu__screen:focus-visible {
+  border-color: var(--monk-emu-accent);
+  box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.45);
+}
+.monk-emu--preview .monk-emu__screen {
+  flex: none;
+  aspect-ratio: 16 / 9;
+}
+
+/* v86 text-mode div (first child of screen_container) */
+.monk-emu__text {
+  white-space: pre;
+  font-family: var(--monk-emu-mono);
+  font-size: clamp(9px, 1.35vw, 14px);
+  line-height: 1.25;
+  color: #c8e6c9;
+  padding: 10px 12px;
+  min-height: 100%;
+}
+
+/* v86 graphics canvas (second child) */
+.monk-emu__canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.monk-emu__hint {
+  margin: 8px 2px 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--monk-emu-muted);
+}
+.monk-emu--preview .monk-emu__hint { display: none; }
+
+/* ================= serial terminal ================= */
+
+.monk-emu__term {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--monk-emu-panel);
+  border: 1px solid var(--monk-emu-line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.monk-emu__term--hidden { display: none; }
+
+.monk-emu__term-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  background: var(--monk-emu-panel-2);
+  border-bottom: 1px solid var(--monk-emu-line);
+}
+.monk-emu__term-title {
+  font-family: var(--monk-emu-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--monk-emu-accent);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.monk-emu__term-clear {
+  flex: none;
+  background: transparent;
+  border: 1px solid var(--monk-emu-line);
+  border-radius: 6px;
+  color: var(--monk-emu-muted);
+  font-size: 12px;
+  padding: 3px 9px;
+  cursor: pointer;
+}
+.monk-emu__term-clear:hover { color: var(--monk-emu-text); border-color: var(--monk-emu-accent); }
+
+.monk-emu__term-out {
+  flex: 1;
+  min-height: 180px;
+  margin: 0;
+  padding: 12px;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: var(--monk-emu-mono);
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #b7f4c7;
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(34, 211, 238, 0.05), transparent 60%),
+    #04070a;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(34, 211, 238, 0.4) transparent;
+}
+.monk-emu--preview .monk-emu__term-out { min-height: 140px; max-height: 220px; }
+
+.monk-emu__chips {
+  display: flex;
+  gap: 7px;
+  padding: 10px 12px 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.monk-emu__chips::-webkit-scrollbar { display: none; }
+.monk-emu__chip {
+  flex: none;
+  font-family: var(--monk-emu-mono);
+  font-size: 12px;
+  color: var(--monk-emu-text);
+  background: rgba(34, 211, 238, 0.08);
+  border: 1px solid var(--monk-emu-line);
+  border-radius: 999px;
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+}
+.monk-emu__chip:hover {
+  border-color: var(--monk-emu-accent);
+  background: rgba(34, 211, 238, 0.16);
+}
+.monk-emu__chip:active { transform: scale(0.97); }
+
+.monk-emu__input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px 12px;
+}
+.monk-emu__prompt {
+  font-family: var(--monk-emu-mono);
+  color: var(--monk-emu-green);
+  font-weight: 700;
+}
+.monk-emu__input {
+  flex: 1;
+  min-width: 0;
+  background: #04070a;
+  border: 1px solid var(--monk-emu-line);
+  border-radius: 8px;
+  color: var(--monk-emu-text);
+  font-family: var(--monk-emu-mono);
+  font-size: 14px; /* >=16px would stop iOS zoom; 14 keeps density, see mobile rule */
+  padding: 10px 12px;
+  outline: none;
+}
+.monk-emu__input:focus { border-color: var(--monk-emu-accent); }
+.monk-emu__input::placeholder { color: #55707f; }
+
+.monk-emu__send,
+.monk-emu__ctrlc {
+  flex: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+.monk-emu__send {
+  background: var(--monk-emu-accent);
+  border: 1px solid var(--monk-emu-accent);
+  color: #03222b;
+}
+.monk-emu__send:hover { filter: brightness(1.12); }
+.monk-emu__ctrlc {
+  background: transparent;
+  border: 1px solid var(--monk-emu-line);
+  color: var(--monk-emu-muted);
+  font-family: var(--monk-emu-mono);
+  padding: 10px 10px;
+}
+.monk-emu__ctrlc:hover { color: var(--monk-emu-red); border-color: var(--monk-emu-red); }
+
+/* ================= controls bar ================= */
+
+.monk-emu__controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+  background: var(--monk-emu-panel);
+  border-top: 1px solid var(--monk-emu-line);
+}
+.monk-emu--preview .monk-emu__controls { padding: 8px 10px; }
+
+.monk-emu__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--monk-emu-muted);
+  min-width: 0;
+}
+.monk-emu__status-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 46vw;
+}
+.monk-emu__dot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--monk-emu-muted);
+}
+.monk-emu__dot--downloading { background: var(--monk-emu-gold); animation: monk-emu-pulse 1s ease-in-out infinite; }
+.monk-emu__dot--booting { background: var(--monk-emu-accent); animation: monk-emu-pulse 0.8s ease-in-out infinite; }
+.monk-emu__dot--running { background: var(--monk-emu-green); box-shadow: 0 0 10px rgba(74, 222, 128, 0.8); }
+.monk-emu__dot--error { background: var(--monk-emu-red); box-shadow: 0 0 10px rgba(248, 113, 113, 0.7); }
+
+.monk-emu__controls-spacer { flex: 1; }
+
+.monk-emu__btn {
+  background: rgba(34, 211, 238, 0.06);
+  border: 1px solid var(--monk-emu-line);
+  border-radius: 8px;
+  color: var(--monk-emu-text);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.monk-emu__btn:hover:not(:disabled) {
+  border-color: var(--monk-emu-accent);
+  background: rgba(34, 211, 238, 0.14);
+}
+.monk-emu__btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.monk-emu__btn--danger:hover:not(:disabled) {
+  border-color: var(--monk-emu-red);
+  background: rgba(248, 113, 113, 0.12);
+  color: #fecaca;
+}
+.monk-emu__btn--primary {
+  background: var(--monk-emu-accent);
+  border-color: var(--monk-emu-accent);
+  color: #03222b;
+}
+.monk-emu__btn:focus-visible,
+.monk-emu__chip:focus-visible,
+.monk-emu__send:focus-visible,
+.monk-emu__ctrlc:focus-visible,
+.monk-emu__term-clear:focus-visible {
+  outline: 2px solid var(--monk-emu-accent);
+  outline-offset: 2px;
+}
+
+/* ================= power-on cinematic ================= */
+
+.monk-emu__power {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px;
+  text-align: center;
+  background:
+    radial-gradient(60% 45% at 50% 42%, rgba(245, 196, 81, 0.10), transparent 70%),
+    radial-gradient(80% 60% at 50% 110%, rgba(34, 211, 238, 0.10), transparent 70%),
+    #000;
+  transition: opacity 0.7s ease, visibility 0.7s;
+}
+.monk-emu__power--done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.monk-emu__emblem {
+  color: var(--monk-emu-gold);
+  animation: monk-emu-emblem-in 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) both,
+    monk-emu-glow 2.6s ease-in-out 1.1s infinite;
+}
+.monk-emu__emblem-svg {
+  width: clamp(96px, 22vmin, 168px);
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 0 22px rgba(245, 196, 81, 0.55));
+}
+.monk-emu--preview .monk-emu__emblem-svg { width: clamp(72px, 18vmin, 120px); }
+
+.monk-emu__power-name {
+  margin: 0;
+  font-size: clamp(30px, 7vmin, 54px);
+  font-weight: 800;
+  letter-spacing: 0.32em;
+  text-indent: 0.32em;
+  color: #fff;
+  text-shadow: 0 0 34px rgba(34, 211, 238, 0.55);
+  animation: monk-emu-rise 0.9s ease 0.25s both;
+}
+.monk-emu__power-sub {
+  margin: 0;
+  max-width: 520px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--monk-emu-muted);
+  animation: monk-emu-rise 0.9s ease 0.45s both;
+}
+
+.monk-emu__progress { width: min(440px, 86vw); animation: monk-emu-rise 0.5s ease both; }
+.monk-emu__progress-track {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(125, 211, 252, 0.14);
+  overflow: hidden;
+}
+.monk-emu__progress-bar {
+  height: 100%;
+  width: 0%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--monk-emu-accent), var(--monk-emu-gold));
+  box-shadow: 0 0 14px rgba(34, 211, 238, 0.7);
+  transition: width 0.25s ease;
+}
+.monk-emu__progress-bar--indeterminate {
+  width: 38% !important;
+  animation: monk-emu-slide 1.2s ease-in-out infinite;
+}
+.monk-emu__progress-text {
+  margin: 9px 0 0;
+  font-family: var(--monk-emu-mono);
+  font-size: 12.5px;
+  color: var(--monk-emu-muted);
+}
+
+/* ================= error panel ================= */
+
+.monk-emu__error {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(6px);
+}
+.monk-emu__error[hidden] { display: none; }
+.monk-emu__error-card {
+  width: min(480px, 100%);
+  background: var(--monk-emu-panel-2);
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  border-radius: 16px;
+  padding: 28px;
+  text-align: center;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8);
+}
+.monk-emu__error-card h2 {
+  margin: 0 0 10px;
+  font-size: 22px;
+  color: #fff;
+}
+.monk-emu__error-msg {
+  margin: 0 0 22px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--monk-emu-muted);
+}
+.monk-emu__error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+/* ================= animations ================= */
+
+@keyframes monk-emu-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+@keyframes monk-emu-emblem-in {
+  from { opacity: 0; transform: scale(0.82); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes monk-emu-glow {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.35); }
+}
+@keyframes monk-emu-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes monk-emu-slide {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(280%); }
+}
+
+/* ================= mobile ================= */
+
+@media (max-width: 860px) {
+  .monk-emu__main {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, auto) minmax(0, 1fr);
+    gap: 10px;
+    padding: 10px;
+  }
+  .monk-emu__screen {
+    flex: none;
+    aspect-ratio: 16 / 10;
+    max-height: 42dvh;
+  }
+  .monk-emu__text { font-size: clamp(8px, 2.6vw, 12px); padding: 8px; }
+  .monk-emu__term-out { min-height: 120px; font-size: 12px; }
+  .monk-emu__input { font-size: 16px; } /* prevents iOS focus zoom */
+  .monk-emu__controls { gap: 6px; padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px)); }
+  .monk-emu__btn { padding: 8px 10px; font-size: 12.5px; }
+  .monk-emu__status { width: 100%; }
+  .monk-emu__status-text { max-width: 100%; }
+  .monk-emu__controls-spacer { display: none; }
+  .monk-emu__hint { display: none; }
+}
+
+/* ================= launch page ================= */
+
+.monk-launch {
+  background: #000;
+  color: var(--monk-emu-text);
+  min-height: 100dvh;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.monk-launch *,
+.monk-launch *::before,
+.monk-launch *::after { box-sizing: border-box; }
+
+.monk-launch__nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 18px clamp(18px, 5vw, 56px);
+  border-bottom: 1px solid var(--monk-emu-line);
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.monk-launch__brand {
+  font-weight: 800;
+  letter-spacing: 0.28em;
+  color: #fff;
+  text-decoration: none;
+  font-size: 17px;
+}
+.monk-launch__brand span { color: var(--monk-emu-gold); }
+.monk-launch__links {
+  margin-left: auto;
+  display: flex;
+  gap: clamp(14px, 3.5vw, 34px);
+}
+.monk-launch__links a {
+  color: var(--monk-emu-muted);
+  text-decoration: none;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+.monk-launch__links a:hover,
+.monk-launch__links a[aria-current="page"] { color: var(--monk-emu-accent); }
+
+.monk-launch__hero {
+  position: relative;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: clamp(48px, 9vh, 96px) clamp(18px, 5vw, 40px) 40px;
+  text-align: center;
+  background:
+    radial-gradient(55% 40% at 50% 18%, rgba(245, 196, 81, 0.10), transparent 70%),
+    radial-gradient(70% 50% at 50% 0%, rgba(34, 211, 238, 0.12), transparent 70%);
+}
+.monk-launch__emblem {
+  color: var(--monk-emu-gold);
+  display: flex;
+  justify-content: center;
+  margin-bottom: 22px;
+}
+.monk-launch__emblem svg {
+  width: clamp(92px, 20vmin, 140px);
+  height: auto;
+  filter: drop-shadow(0 0 24px rgba(245, 196, 81, 0.5));
+}
+.monk-launch__kicker {
+  margin: 0 0 12px;
+  font-family: var(--monk-emu-mono);
+  font-size: 12.5px;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--monk-emu-accent);
+}
+.monk-launch__title {
+  margin: 0 0 16px;
+  font-size: clamp(38px, 8vw, 68px);
+  line-height: 1.05;
+  font-weight: 850;
+  letter-spacing: 0.06em;
+  color: #fff;
+  text-shadow: 0 0 40px rgba(34, 211, 238, 0.35);
+}
+.monk-launch__lede {
+  margin: 0 auto 30px;
+  max-width: 680px;
+  font-size: clamp(15.5px, 2.4vw, 18px);
+  line-height: 1.65;
+  color: var(--monk-emu-muted);
+}
+.monk-launch__lede strong { color: var(--monk-emu-text); }
+
+.monk-launch__specs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+  margin: 0 auto 36px;
+  padding: 0;
+  list-style: none;
+}
+.monk-launch__specs li {
+  font-family: var(--monk-emu-mono);
+  font-size: 12.5px;
+  color: var(--monk-emu-text);
+  border: 1px solid var(--monk-emu-line);
+  background: rgba(34, 211, 238, 0.06);
+  border-radius: 999px;
+  padding: 7px 14px;
+}
+
+.monk-launch__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.monk-launch__cta {
+  appearance: none;
+  border: 0;
+  border-radius: 14px;
+  padding: 17px 44px;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  color: #1a1202;
+  background: linear-gradient(135deg, #fde68a, var(--monk-emu-gold) 45%, #d97706);
+  box-shadow: 0 14px 44px rgba(245, 196, 81, 0.35), 0 0 0 1px rgba(245, 196, 81, 0.5);
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+.monk-launch__cta:hover { transform: translateY(-2px); filter: brightness(1.07); }
+.monk-launch__cta:active { transform: translateY(0) scale(0.99); }
+.monk-launch__cta:focus-visible {
+  outline: 3px solid var(--monk-emu-accent);
+  outline-offset: 3px;
+}
+.monk-launch__ghost {
+  appearance: none;
+  border-radius: 14px;
+  padding: 16px 28px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--monk-emu-text);
+  background: rgba(34, 211, 238, 0.07);
+  border: 1px solid var(--monk-emu-line);
+  cursor: pointer;
+}
+.monk-launch__ghost:hover { border-color: var(--monk-emu-accent); }
+.monk-launch__ghost:focus-visible {
+  outline: 3px solid var(--monk-emu-accent);
+  outline-offset: 3px;
+}
+
+.monk-launch__note {
+  margin: 0 auto;
+  max-width: 620px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #6d8698;
+}
+
+.monk-launch__preview-wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 10px clamp(18px, 5vw, 40px) 64px;
+}
+.monk-launch__preview-wrap[hidden] { display: none; }
+.monk-launch__preview-title {
+  font-family: var(--monk-emu-mono);
+  font-size: 12.5px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--monk-emu-muted);
+  text-align: center;
+  margin: 18px 0 14px;
+}
+
+.monk-launch__foot {
+  border-top: 1px solid var(--monk-emu-line);
+  padding: 22px clamp(18px, 5vw, 56px) calc(22px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #6d8698;
+}
+
+/* ================= reduced motion ================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .monk-emu--overlay,
+  .monk-emu__power,
+  .monk-emu__progress-bar,
+  .monk-emu__chip,
+  .monk-emu__btn,
+  .monk-launch__cta { transition: none; }
+  .monk-emu__emblem,
+  .monk-emu__power-name,
+  .monk-emu__power-sub,
+  .monk-emu__progress,
+  .monk-emu__dot--downloading,
+  .monk-emu__dot--booting,
+  .monk-emu__progress-bar--indeterminate { animation: none; }
+  .monk-emu__progress-bar--indeterminate { width: 100% !important; opacity: 0.5; }
+}

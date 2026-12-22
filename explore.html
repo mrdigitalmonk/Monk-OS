@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explore MONK OS — Commands &amp; Tools | MONK OS</title>
+<meta name="description" content="Explore the real BusyBox commands and Linux tools inside MONK OS — shell, editor, developer tools and utilities, all running in your browser.">
+<meta name="theme-color" content="#050609">
+<meta property="og:type" content="website"><meta property="og:title" content="Explore the MONK OS Universe">
+<meta property="og:description" content="Real Linux commands and BusyBox tools inside MONK OS, live in your browser.">
+<link rel="icon" type="image/png" href="assets/favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/emulator.css">
+</head>
+<body>
+<canvas class="matrix-rain matrix-left" id="matrixLeft" aria-hidden="true"></canvas>
+<canvas class="matrix-rain matrix-right" id="matrixRight" aria-hidden="true"></canvas>
+<header class="nav"><div class="nav-in">
+<a class="logo logo-lockup" href="/" aria-label="Digital Monk — MONK OS home">
+      <span class="logo-frame"><img src="assets/logo-sm.webp" alt="Digital Monk original logo" width="320" height="344"></span>
+      <span class="logo-text"><small>DIGITAL MONK</small><strong>MONK <b>OS</b></strong></span>
+    </a>
+<nav class="nav-tabs" aria-label="Primary"><a href="/" data-nav="home">HOME</a><a href="/#boot-terminal" data-nav="boot" class="js-boot-terminal">BOOT TERMINAL</a><a href="https://digital-monk-six.vercel.app" target="_blank" rel="noopener">PORTFOLIO</a></nav>
+<div class="sound-ctl"><button id="soundToggle" type="button" aria-pressed="true">SOUND ON</button><input id="vol" type="range" min="0" max="100" value="60" aria-label="Sound volume"></div>
+</div></header>
+<main>
+<section class="page-hero"><div class="wrap">
+<p class="eyebrow">Explore</p>
+<h1>EXPLORE THE <span class="grad">MONK OS UNIVERSE</span></h1>
+<p class="lead">Every item below is a real command or tool present in the MONK OS image today — no imaginary apps. Search, filter by category, then launch the system and try it yourself at the shell.</p>
+<div class="toolbar">
+<label class="search"><span aria-hidden="true">⌕</span><input id="exploreSearch" type="search" placeholder="Search commands &amp; tools… e.g. grep, editor, archive" aria-label="Search commands and tools"></label>
+<div class="chips" role="group" aria-label="Filter by category">
+<button class="chip active" type="button" data-filter="ALL">ALL</button>
+<button class="chip" type="button" data-filter="SYSTEM">SYSTEM</button>
+<button class="chip" type="button" data-filter="PRODUCTIVITY">PRODUCTIVITY</button>
+<button class="chip" type="button" data-filter="DEVELOPER">DEVELOPER</button>
+<button class="chip" type="button" data-filter="INTERNET">INTERNET</button>
+<button class="chip" type="button" data-filter="CREATIVE">CREATIVE</button>
+<button class="chip" type="button" data-filter="UTILITIES">UTILITIES</button>
+</div></div>
+</div></section>
+<section style="padding-top:20px"><div class="wrap">
+<div class="grid grid-3" id="exploreGrid" style="margin-top:10px">
+<article class="card app-card reveal" data-cat="SYSTEM" data-search="shell sh system the busybox shell itself — your command centre for everything in monk os.">
+<div class="top"><div class="icon"><span style="font-size:1.4rem;color:var(--cyan)" aria-hidden="true">◉</span></div><span class="badge">In OS</span></div>
+<h3>Shell</h3><p class="cmd">$ sh</p><p style="margin-top:8px">The BusyBox shell itself — your command centre for everything in MONK OS.</p>
+<p class="meta">SYSTEM</p>
+<button class="btn btn-primary js-launch" type="button">LAUNCH IN MONK OS</button></article>
+<article class="card app-card reveal" data-cat="SYSTEM" data-search="list files ls system list directory contents with colours, sizes and details.">
+<div class="top"><div class="icon"><span style="font-size:1.4rem;color:var(--cyan)" aria-hidden="true">◉</span></div><span class="badge">In OS</span></div>
+<h3>List Files</h3><p class="cmd">$ ls</p><p style="margin-top:8px">List directory contents with colours, sizes and details.</p>
+<p class="meta">SYSTEM</p>
+<button class="btn btn-primary js-launch" type="button">LAUNCH IN MONK OS</button></article>
+<article class="card app-card reveal" data-cat="SYSTEM" data-search="system info uname -a system print the real linux kernel version and machine details.">
+<div class="top"><div class="icon"><span style="font-size:1.4rem;color:var(--cyan)" aria-hidden="true">◉</span></div><span class="badge">In OS</span></div>
+<h3>System Info</h3><p class="cmd">$ uname -a</p><p style="margin-top:8px">Print the real Linux kernel version and machine details.</p>
+<p class="meta">SYSTEM</p>
+<button class="btn btn-primary js-launch" type="button">LAUNCH IN MONK OS</button></article>
+<article class="card app-card reveal" data-cat="SYSTEM" data-search="processes ps system see every process currently running on the system.">
+<div class="top"><div class="icon"><span style="font-size:1.4rem;color:var(--cyan)" aria-hidden="true">◉</span></div><span class="badge">In OS</span></div>
+<h3>Processes</h3><p class="cmd">$ ps</p><p style="margin-top:8px">See every process currently running on the system.</p>
+<p class="meta">SYSTEM</p>
+<button class="btn btn-primary js-launch" type="button">LAUNCH IN MONK OS</button></article>
+<article class="card app-card reveal" data-cat="SYSTEM" data-search="live monitor top system watch cpu and memory usage update in real time.">
+<div class="top"><div class="icon"><span style="font-size:1.4rem;color:var(--cyan)" aria-hidden="true">◉</span></div><span class="badge">In OS</span></div>
+<h3>Live Monitor</h3><p class="cmd">$ top</p><p style="margin-top:8px">Watch CPU and memory usage update in real time.</p>
+<p class="meta">SYSTEM</p>
+<button class="btn btn-primary js-launch" type="button">LAUNCH IN MONK OS</button></article>
+<article class="card app-card reveal" data-cat="SYSTEM" data-search="disk space df -h system check mounted filesystems and free space.">
+<div class="top"><div class="icon"><span style="font-size:1.4rem;color:var(--cyan)" aria-hidden="true">◉</span></div><span class="badge">In OS</span></div>
+<h3>Disk Space</h3><p class="cmd">$ df -h</p><p style="margin-top:8px">Check mounted filesystems and free space.</p>
+<p class="meta">SYSTEM</p>
+<button class="btn btn-primary js-launch" type="button">LAUNCH IN MONK OS</button></article>
+<article class="card app-card reveal" data-cat="SYSTEM" data-search="memory free system inspect ram usage of the running system.">
+<div class="top"><div class="icon"><span style="font-size:1.4rem;color:var(--cyan)" aria-hidden="true">◉</span></div><span class="badge">In OS</span></div>
+<h3>Memory</h3><p class="cmd">$ free</p><p style="margin-top:8px">Inspect RAM usage of the running system.</p>
+<p class="meta">SYSTEM</p>
+<button class="btn btn-primary js-launch" type="button">LAUNCH IN MONK OS</button></article>
+<article class="card app-card reveal" data-cat="SYSTEM" data-search="kernel log dmesg system read the genuine kernel boot messages.">
+<div class="top"><div class="icon"><span style="font-size:1.4rem;color:var(--cyan)" aria-hidden="true">◉</span></div><span class="badge">In OS</span></div>
+<h3>Kernel Log</h3><p class="cmd">$ dmesg</p><p style="margin-top:8px">Read the genuine kernel boot messages.</p>
+<p class="meta">SYSTEM</p>
+<button class="btn btn-primary js-launch" type="button">LAUNCH IN MONK OS</button></article>
+<article class="card app-card reveal" data-cat="SYSTEM" data-search="who am i whoami / id system show your current user and group identity.">
+<div class="top"><div class="icon"><span style="font-size:1.4rem;color:var(--cyan)" aria-hidden="true">◉</span></div><span class="badge">In OS</span></div>
+<h3>Who Am I</h3><p class="cmd">$ whoami / id</p><p style="margin-top:8px">Show your current user and group identity.</p>
+<p class="meta">SYSTEM</p>
+<button class="btn btn-primary js-launch" type="button">LAUNCH IN MONK OS</button></article>
+<article class="card app-card reveal" data-cat="SYSTEM" data-search="uptime uptime system how long the system has been running and its load.">
+<div class="top"><div class="icon"><span style="font-size:1.4rem;color:var(--cyan)" aria-hidden="true">◉</span></div><span class="badge">In OS</span></div>
+<h3>Uptime</h3><p class="cmd">$ uptime</p><p style="margin-top:8px">How long the system has been running and its load.</p>
+<p class="meta">SYSTEM</p>
+<button class="btn btn-primary js-launch" type="button">LAUNCH IN MONK OS</button></article>
+<article class="card app-card reveal" data-cat="SYSTEM" data-search="mounts mount system list mounted filesystems such as /proc and /sys.">
+<div class="top"><div class="icon"><span style="font-size:1.4rem;color:var(--cyan)" aria-hidden="true">◉</span></div><span class="badge">In OS</span></div>
+<h3>Mounts</h3><p class="cmd">$ mount</p><p style="margin-top:8px">List mounted filesystems such as /proc and /sys.</p>
+<p class="meta">SYSTEM</p>
+<button class="btn btn-primary js-launch" type="button">LAUNCH IN MONK OS</button></article>
+<article class="card app-card reveal" data-cat="SYSTEM" data-search="environment env system print shell environment variables like path and home.">
+<div class="top"><div class="icon"><span style="font-size:1.4rem;color:var(--cyan)" aria-hidden="true">◉</span></div><span class="badge">In OS</span></div>
+<h3>Environment</h3><p class="cmd">$ env</p><p style="margin-top:8px">Print shell environment variables like PATH and HOME.</p>
+<p class="meta">SYSTEM</p>
+<button class="btn btn-primary js-launch" type="button">LAUNCH IN MONK OS</button></article>
+<article class="card app-card reveal" data-cat="PRODUCTIVITY" data-search="text editor vi productivity the classic modal editor — create and edit files right in the terminal.">
+<div class="top"><div class="icon"><span style="font-size:1.4rem;color:var(--cyan)" aria-hidden="true">✎</span></div><span class="badge">In OS</span></div>
+<h3>Text Editor</h3><p class="cmd">$ vi</p><p style="margin-top:8px">The classic modal editor — create and edit files right in the terminal.</p>
+<p class="meta">PRODUCTIVITY</p>
+<button class="btn btn-primary js-launch" type="button">LAUNCH IN MONK OS</button></article>
+<article class="card app-card reveal" data-cat="PRODUCTIVITY" data-search="read files cat productivity print file contents to the terminal instantly.">
+<div class="top"><div class="icon"><span style="font-size:1.4rem;color:var(--cyan)" aria-hidden="true">✎</span></div><span class="badge">In OS</span></div>
+<h3>Read Files</h3><p class="cmd">$ cat</p><p style="margin-top:8px">Print file contents to the terminal instantly.</p>
+<p class="meta">PRODUCTIVITY</p>
+<button class="btn btn-primary js-launch" type="button">LAUNCH IN MONK OS</button></article>
+<article class="card app-card reveal" data-cat="PRODUCTIVITY" data-search="echo echo productivity print text, variables and messages from the shell.">
+<div class="top"><div class="icon"><span style="font-size:1.4rem;color:var(--cyan)" aria-hidden="true">✎</span></div><span class="badge">In OS</span></div>
+<h3>Echo</h3><p class="cmd">$ echo</p><p style="margin-top:8px">Print text, variables and messages from the shell.</p>
+<p class="meta">PRODUCTIVITY</p>
+<button class="btn btn-primary js-launch" type="button">LAUNCH IN MONK OS</button></article>
+<article class="card app-card reveal" data-cat="PRODUCTIVITY" data-search="copy & move cp / mv productivity duplicate, move and rename files and folders.">
+<div class="top"><div class="icon"><span style="font-size:1.4rem;color:var(--cyan)" aria-hidden="true">✎</span></div><span class="badge">In OS</span></div>
+<h3>Copy & Move</h3><p class="cmd">$ cp / mv</p><p style="margin-top:8px">Duplicate, move and rename files and folders.</p>
+<p class="meta">PRODUCTIVITY</p>
+<button class="btn btn-primary js-launch" type="button">LAUNCH IN MONK OS</button></article>
+<article class="card app-card reveal" data-cat="PRODUCTIVITY" data-search="make directories mkdir productivity create new folders to organise your workspace.">
+<div class="top"><div class="icon"><span style="font-size:1.4rem;color:var(--cyan)" aria-hidden="true">✎</span></div><span class="badge">In OS</span></div>
+<h3>Make Directories</h3><p class="cmd">$ mkdir</p><p style="margin-top:8px">Create new folders to organise your workspace.</p>
+<p class="meta">PRODUCTIVITY</p>
+<button class="btn btn-primary js-launch" type="button">LAUNCH IN MONK OS</button></article>
+<article class="card app-card reveal" data-cat="PRODUCTIVITY" data-search="remove rm productivity delete files and directories from the shell.">
+<div class="top"><div class="icon"><span style="font-size:1.4rem;color:var(--cyan)" aria-hidden="true">✎</span></div><span class="badge">In OS</span></div>
+<h3>Remove</h3><p class="cmd">$ rm</p><p style="margin-top:8px">Delete files and directories from the shell.</p>
+<p class="meta">PRODUCTIVITY</p>
+<button class="btn btn-primary js-launch" type="button">LAUNCH IN MONK OS</button></article>
+<article class="card app-card reveal" data-cat="PRODUCTIVITY" data-search="head & tail head / tail productivity peek at the start or end of any file.">
+<div class="top"><div class="icon"><span style="font-size:1.4rem;color:var(--cyan)" aria-hidden="true">✎</span></div><span class="badge">In OS</span></div>
+<h3>Head & Tail</h3><p class="cmd">$ head / tail</p><p style="margin-top:8px">Peek at the start or end of any file.</p>
+<p class="meta">PRODUCTIVITY</p>
+<button class="btn btn-primary js-launch" type="button">LAUNCH IN MONK OS</button></article>
+<article class="card app-card reveal" data-cat="PRODUCTIVITY" data-search="word count wc productivity count lines, words and bytes in files.">
+<div class="top"><div class="icon"><span style="font-size:1.4rem;color:var(--cyan)" aria-hidden="true">✎</span></div><span class="badge">In OS</span></div>
+<h3>Word Count</h3><p class="cmd">$ wc</p><p style="margin-top:8px">Count lines, words and bytes in files.</p>
+<p class="meta">PRODUCTIVITY</p>
+<button class="btn btn-primary js-launch" type="button">LAUNCH IN MONK OS</button></article>
+<article class="card app-card reveal" data-cat="PRODUCTIVITY" data-search="sort & unique sort / uniq productivity sort lines and filter duplicates in text data.">
+<div class="top"><div class="icon"><span style="font-size:1.4rem;color:var(--cyan)" aria-hidden="true">✎</span></div><span class="badge">In OS</span></div>
+<h3>Sort & Unique</h3><p class="cmd">$ sort / uniq</p><p style="margin-top:8px">Sort lines and filter duplicates in text data.</p>
+<p class="meta">PRODUCTIVITY</p>
+<button class="btn btn-primary js-launch" type="button">LAUNCH IN MONK OS</button></article>
+<article class="card app-card reveal" data-cat="DEVELOPER" data-search="search text grep developer search files and streams for patterns — a developer essential.">
+<div class="top"><div class="icon"><span style="font-size:1.4rem;color:var(--cyan)" aria-hidden="true">⌘</span></div><span class="badge">In OS</span></div>
+<h3>Search Text</h3><p class="cmd">$ grep</p><p style="margin-top:8px">Search files and streams for patterns — a developer essential.</p>
+<p class="meta">DEVELOPER</p>
+<button class="btn btn-primary js-launch" type="button">LAUNCH IN MONK OS</button></article>
+<article class="card app-card reveal" data-cat="DEVELOPER" data-search="stream editor sed developer find, replace and transform text with scripts.">
+<div class="top"><div class="icon"><span style="font-size:1.4rem;color:var(--cyan)" aria-hidden="true">⌘</span></div><span class="badge">In OS</span></div>
+<h3>Stream Editor</h3><p class="cmd">$ sed</p><p style="margin-top:8px">Find, replace and transform text with scripts.</p>
+<p class="meta">DEVELOPER</p>
+<button class="btn btn-primary js-launch" type="button">LAUNCH IN MONK OS</button></article>
+<article class="card app-card reveal" data-cat="DEVELOPER" data-search="awk awk developer pattern scanning and data processing language.">
+<div class="top"><div class="icon"><span style="font-size:1.4rem;color:var(--cyan)" aria-hidden="true">⌘</span></div><span class="badge">In OS</span></div>
+<h3>AWK</h3><p class="cmd">$ awk</p><p style="margin-top:8px">Pattern scanning and data processing language.</p>
+<p class="meta">DEVELOPER</p>
+<button class="btn btn-primary js-launch" type="button">LAUNCH IN MONK OS</button></article>
+<article class="card app-card reveal" data-cat="DEVELOPER" data-search="find files find developer locate files by name, type, size or time.">
+<div class="top"><div class="icon"><span style="font-size:1.4rem;color:var(--cyan)" aria-hidden="true">⌘</span></div><span class="badge">In OS</span></div>
+<h3>Find Files</h3><p class="cmd">$ find</p><p style="margin-top:8px">Locate files by name, type, size or time.</p>
+<p class="meta">DEVELOPER</p>
+<button class="btn btn-primary js-launch" type="button">LAUNCH IN MONK OS</button></article>
+<article class="card app-card reveal" data-cat="DEVELOPER" data-search="diff diff developer compare two files line by line.">
+<div class="top"><div class="icon"><span style="font-size:1.4rem;color:var(--cyan)" aria-hidden="true">⌘</span></div><span class="badge">In OS</span></div>
+<h3>Diff</h3><p class="cmd">$ diff</p><p style="margin-top:8px">Compare two files line by line.</p>
+<p class="meta">DEVELOPER</p>
+<button class="btn btn-primary js-launch" type="button">LAUNCH IN MONK OS</button></article>
+<article class="card app-card reveal" data-cat="DEVELOPER" data-search="shell scripts sh script.sh developer write and run your own shell scripts in the system.">
+<div class="top"><div class="icon"><span style="font-size:1.4rem;color:var(--cyan)" aria-hidden="true">⌘</span></div><span class="badge">In OS</span></div>
+<h3>Shell Scripts</h3><p class="cmd">$ sh script.sh</p><p style="margin-top:8px">Write and run your own shell scripts in the system.</p>
+<p class="meta">DEVELOPER</p>
+<button class="btn btn-primary js-launch" type="button">LAUNCH IN MONK OS</button></article>
+<article class="card app-card reveal" data-cat="DEVELOPER" data-search="permissions chmod / chown developer control who can read, write and execute files.">
+<div class="top"><div class="icon"><span style="font-size:1.4rem;color:var(--cyan)" aria-hidden="true">⌘</span></div><span class="badge">In OS</span></div>
+<h3>Permissions</h3><p class="cmd">$ chmod / chown</p><p style="margin-top:8px">Control who can read, write and execute files.</p>
+<p class="meta">DEVELOPER</p>
+<button class="btn btn-primary js-launch" type="button">LAUNCH IN MONK OS</button></article>
+<article class="card app-card reveal" data-cat="INTERNET" data-search="ping ping internet send icmp echo requests. networking in the browser emulator is limited and may not reach the internet.">
+<div class="top"><div class="icon"><span style="font-size:1.4rem;color:var(--cyan)" aria-hidden="true">◎</span></div><span class="badge net">Needs network</span></div>
+<h3>Ping</h3><p class="cmd">$ ping</p><p style="margin-top:8px">Send ICMP echo requests. Networking in the browser emulator is limited and may not reach the internet.</p>
+<p class="meta">INTERNET</p>
+<button class="btn btn-primary js-launch" type="button">LAUNCH IN MONK OS</button></article>
+<article class="card app-card reveal" data-cat="INTERNET" data-search="download wget internet fetch files over http. included in the image, but outbound internet access from the emulator is limited.">
+<div class="top"><div class="icon"><span style="font-size:1.4rem;color:var(--cyan)" aria-hidden="true">◎</span></div><span class="badge net">Needs network</span></div>
+<h3>Download</h3><p class="cmd">$ wget</p><p style="margin-top:8px">Fetch files over HTTP. Included in the image, but outbound internet access from the emulator is limited.</p>
+<p class="meta">INTERNET</p>
+<button class="btn btn-primary js-launch" type="button">LAUNCH IN MONK OS</button></article>
+<article class="card app-card reveal" data-cat="INTERNET" data-search="network config ifconfig / ip internet inspect network interfaces inside the virtual machine.">
+<div class="top"><div class="icon"><span style="font-size:1.4rem;color:var(--cyan)" aria-hidden="true">◎</span></div><span class="badge">In OS</span></div>
+<h3>Network Config</h3><p class="cmd">$ ifconfig / ip</p><p style="margin-top:8px">Inspect network interfaces inside the virtual machine.</p>
+<p class="meta">INTERNET</p>
+<button class="btn btn-primary js-launch" type="button">LAUNCH IN MONK OS</button></article>
+<article class="card app-card reveal" data-cat="INTERNET" data-search="hostname hostname internet show or set the system's network name.">
+<div class="top"><div class="icon"><span style="font-size:1.4rem;color:var(--cyan)" aria-hidden="true">◎</span></div><span class="badge">In OS</span></div>
+<h3>Hostname</h3><p class="cmd">$ hostname</p><p style="margin-top:8px">Show or set the system's network name.</p>
+<p class="meta">INTERNET</p>
+<button class="btn btn-primary js-launch" type="button">LAUNCH IN MONK OS</button></article>
+<article class="card app-card reveal" data-cat="CREATIVE" data-search="banner text figlet-style echo creative build big ascii-art banners with echo and shell tricks.">
+<div class="top"><div class="icon"><span style="font-size:1.4rem;color:var(--cyan)" aria-hidden="true">✦</span></div><span class="badge">In OS</span></div>
+<h3>Banner Text</h3><p class="cmd">$ figlet-style echo</p><p style="margin-top:8px">Build big ASCII-art banners with echo and shell tricks.</p>
+<p class="meta">CREATIVE</p>
+<button class="btn btn-primary js-launch" type="button">LAUNCH IN MONK OS</button></article>
+<article class="card app-card reveal" data-cat="CREATIVE" data-search="calendar cal creative print a neat calendar for any month or year.">
+<div class="top"><div class="icon"><span style="font-size:1.4rem;color:var(--cyan)" aria-hidden="true">✦</span></div><span class="badge">In OS</span></div>
+<h3>Calendar</h3><p class="cmd">$ cal</p><p style="margin-top:8px">Print a neat calendar for any month or year.</p>
+<p class="meta">CREATIVE</p>
+<button class="btn btn-primary js-launch" type="button">LAUNCH IN MONK OS</button></article>
+<article class="card app-card reveal" data-cat="CREATIVE" data-search="date & time date creative display and format the system date and time.">
+<div class="top"><div class="icon"><span style="font-size:1.4rem;color:var(--cyan)" aria-hidden="true">✦</span></div><span class="badge">In OS</span></div>
+<h3>Date & Time</h3><p class="cmd">$ date</p><p style="margin-top:8px">Display and format the system date and time.</p>
+<p class="meta">CREATIVE</p>
+<button class="btn btn-primary js-launch" type="button">LAUNCH IN MONK OS</button></article>
+<article class="card app-card reveal" data-cat="CREATIVE" data-search="random & math expr / $random creative shell arithmetic and randomness for small games and scripts.">
+<div class="top"><div class="icon"><span style="font-size:1.4rem;color:var(--cyan)" aria-hidden="true">✦</span></div><span class="badge">In OS</span></div>
+<h3>Random & Math</h3><p class="cmd">$ expr / $RANDOM</p><p style="margin-top:8px">Shell arithmetic and randomness for small games and scripts.</p>
+<p class="meta">CREATIVE</p>
+<button class="btn btn-primary js-launch" type="button">LAUNCH IN MONK OS</button></article>
+<article class="card app-card reveal" data-cat="UTILITIES" data-search="archives tar utilities bundle and extract .tar archives.">
+<div class="top"><div class="icon"><span style="font-size:1.4rem;color:var(--cyan)" aria-hidden="true">⚙</span></div><span class="badge">In OS</span></div>
+<h3>Archives</h3><p class="cmd">$ tar</p><p style="margin-top:8px">Bundle and extract .tar archives.</p>
+<p class="meta">UTILITIES</p>
+<button class="btn btn-primary js-launch" type="button">LAUNCH IN MONK OS</button></article>
+<article class="card app-card reveal" data-cat="UTILITIES" data-search="compression gzip / gunzip utilities compress and decompress files to save space.">
+<div class="top"><div class="icon"><span style="font-size:1.4rem;color:var(--cyan)" aria-hidden="true">⚙</span></div><span class="badge">In OS</span></div>
+<h3>Compression</h3><p class="cmd">$ gzip / gunzip</p><p style="margin-top:8px">Compress and decompress files to save space.</p>
+<p class="meta">UTILITIES</p>
+<button class="btn btn-primary js-launch" type="button">LAUNCH IN MONK OS</button></article>
+<article class="card app-card reveal" data-cat="UTILITIES" data-search="checksums md5sum / sha256sum utilities verify file integrity with cryptographic hashes.">
+<div class="top"><div class="icon"><span style="font-size:1.4rem;color:var(--cyan)" aria-hidden="true">⚙</span></div><span class="badge">In OS</span></div>
+<h3>Checksums</h3><p class="cmd">$ md5sum / sha256sum</p><p style="margin-top:8px">Verify file integrity with cryptographic hashes.</p>
+<p class="meta">UTILITIES</p>
+<button class="btn btn-primary js-launch" type="button">LAUNCH IN MONK OS</button></article>
+<article class="card app-card reveal" data-cat="UTILITIES" data-search="disk usage du -sh utilities measure how much space folders consume.">
+<div class="top"><div class="icon"><span style="font-size:1.4rem;color:var(--cyan)" aria-hidden="true">⚙</span></div><span class="badge">In OS</span></div>
+<h3>Disk Usage</h3><p class="cmd">$ du -sh</p><p style="margin-top:8px">Measure how much space folders consume.</p>
+<p class="meta">UTILITIES</p>
+<button class="btn btn-primary js-launch" type="button">LAUNCH IN MONK OS</button></article>
+<article class="card app-card reveal" data-cat="UTILITIES" data-search="history history utilities recall and reuse commands you have already typed.">
+<div class="top"><div class="icon"><span style="font-size:1.4rem;color:var(--cyan)" aria-hidden="true">⚙</span></div><span class="badge">In OS</span></div>
+<h3>History</h3><p class="cmd">$ history</p><p style="margin-top:8px">Recall and reuse commands you have already typed.</p>
+<p class="meta">UTILITIES</p>
+<button class="btn btn-primary js-launch" type="button">LAUNCH IN MONK OS</button></article>
+<article class="card app-card reveal" data-cat="UTILITIES" data-search="clear clear utilities wipe the terminal for a fresh, focused screen.">
+<div class="top"><div class="icon"><span style="font-size:1.4rem;color:var(--cyan)" aria-hidden="true">⚙</span></div><span class="badge">In OS</span></div>
+<h3>Clear</h3><p class="cmd">$ clear</p><p style="margin-top:8px">Wipe the terminal for a fresh, focused screen.</p>
+<p class="meta">UTILITIES</p>
+<button class="btn btn-primary js-launch" type="button">LAUNCH IN MONK OS</button></article>
+<article class="card app-card reveal" data-cat="UTILITIES" data-search="help --help / busybox utilities list every busybox applet available in the image.">
+<div class="top"><div class="icon"><span style="font-size:1.4rem;color:var(--cyan)" aria-hidden="true">⚙</span></div><span class="badge">In OS</span></div>
+<h3>Help</h3><p class="cmd">$ --help / busybox</p><p style="margin-top:8px">List every BusyBox applet available in the image.</p>
+<p class="meta">UTILITIES</p>
+<button class="btn btn-primary js-launch" type="button">LAUNCH IN MONK OS</button></article>
+<article class="card app-card reveal" data-cat="UTILITIES" data-search="sleep & jobs sleep / jobs utilities pause execution and manage background shell jobs.">
+<div class="top"><div class="icon"><span style="font-size:1.4rem;color:var(--cyan)" aria-hidden="true">⚙</span></div><span class="badge">In OS</span></div>
+<h3>Sleep & Jobs</h3><p class="cmd">$ sleep / jobs</p><p style="margin-top:8px">Pause execution and manage background shell jobs.</p>
+<p class="meta">UTILITIES</p>
+<button class="btn btn-primary js-launch" type="button">LAUNCH IN MONK OS</button></article>
+</div>
+<p class="empty" id="exploreEmpty">No tools match your search. Try another keyword or category.</p>
+<div class="note"><b>Honest note:</b> MONK OS today is a terminal-first Linux system. Graphical apps and a graphical desktop are part of the future roadmap — they are not in the current image, so they are not listed here as available. Networking from inside the browser emulator is limited: tools marked “Needs network” are present in the image but may not reach the internet.</div>
+<div style="text-align:center;margin-top:48px"><h2>Found your tool? <span class="grad">Boot the system.</span></h2>
+<div class="btns" style="justify-content:center;margin-top:22px"><button class="btn btn-primary magnetic js-launch" type="button">▶ LAUNCH MONK OS</button><a class="btn btn-ghost magnetic" href="/">BACK HOME</a></div></div>
+</div></section>
+</main>
+<footer><div class="wrap"><div class="foot">
+<div><a class="logo" href="/"><img src="assets/logo-sm.webp" alt="Digital Monk logo" width="40" height="43"><span>MONK <b style="color:var(--cyan)">OS</b></span></a>
+<p style="color:var(--silver);margin-top:12px;letter-spacing:.2em;font-size:.75rem;font-weight:800">A DIGITAL MONK CREATION</p>
+<p style="color:var(--silver);margin-top:6px">Developer: RiTik JhA</p></div>
+<nav aria-label="Footer"><a href="/">HOME</a><a href="/explore.html">EXPLORE</a><a href="#" class="js-launch">LAUNCH</a><a href="https://digital-monk-six.vercel.app" target="_blank" rel="noopener">PORTFOLIO</a><a href="https://github.com/mrdigitalmonk" target="_blank" rel="noopener">GITHUB</a></nav>
+</div><small>© <span id="year">2026</span> MONK OS · A Digital Monk Creation · Developer: RiTik JhA<br>Open-source components used under BSD, LGPL and GPL licences — see LICENSES.txt</small></div></footer>
+<script src="js/sound.js" defer></script>
+<script src="js/emulator.js" defer></script>
+<script src="js/matrix.js" defer></script>
+<script src="js/site.js" defer></script>
+</body></html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="MONK OS — boot a real Linux kernel 6.8 with a BusyBox shell, entirely in your browser. No simulation, no fake terminal.">
+  <title>Launch · MONK OS — Real Linux in Your Browser</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/emulator.css">
+</head>
+<body class="monk-launch">
+
+  <header class="monk-launch__nav">
+    <a class="monk-launch__brand" href="index.html" style="display:inline-flex;align-items:center;gap:10px"><img src="assets/logo-sm.webp" alt="Digital Monk logo" width="34" height="37" style="border-radius:8px">MONK&nbsp;<span>OS</span></a>
+    <nav class="monk-launch__links" aria-label="MONK OS">
+      <a href="index.html">Home</a>
+      <a href="explore.html">Explore</a>
+      <a href="launch.html" aria-current="page">Launch</a>
+      <a href="https://digital-monk-six.vercel.app" target="_blank" rel="noopener">Portfolio</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="monk-launch__hero">
+      <div class="monk-launch__emblem"><img src="assets/logo.webp" alt="Digital Monk — original logo" width="640" height="688" style="width:min(300px,70vw);height:auto;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.7),0 0 60px rgba(118,84,232,.25)"></div>
+
+      <p class="monk-launch__kicker">Real machine · Real kernel · In your browser</p>
+      <h1 class="monk-launch__title">Boot MONK OS</h1>
+      <p class="monk-launch__lede">
+        This is <strong>not a simulation and not a fake terminal</strong>. Pressing launch
+        powers on a virtual x86 PC that boots a <strong>real Linux kernel 6.8</strong> with a
+        <strong>BusyBox shell</strong> — watch the genuine boot log on the virtual display,
+        then run actual commands like <strong>uname&nbsp;-a</strong>, <strong>ls&nbsp;/</strong>
+        and <strong>cat&nbsp;/proc/cpuinfo</strong> inside the guest.
+      </p>
+
+      <ul class="monk-launch__specs" aria-label="Machine specifications">
+        <li>Linux kernel 6.8</li>
+        <li>BusyBox shell</li>
+        <li>128 MB RAM · 64 MB on mobile</li>
+        <li>VGA display + serial console</li>
+        <li>~13 MB first download, then cached</li>
+        <li>Runs 100% locally</li>
+      </ul>
+
+      <div class="monk-launch__actions">
+        <button type="button" class="monk-launch__cta" id="monk-launch-btn">LAUNCH</button>
+        <button type="button" class="monk-launch__ghost" id="monk-preview-btn">Boot Terminal</button>
+      </div>
+
+      <p class="monk-launch__note">
+        Nothing boots until you press launch — the emulator and Linux image download only
+        then. A desktop or laptop is recommended for the smoothest boot; phones work too,
+        with less guest RAM. The guest filesystem lives in memory and resets on power off,
+        and there is no internet connection inside the virtual machine.
+      </p>
+    </section>
+
+    <section class="monk-launch__preview-wrap" id="monk-preview-wrap" hidden>
+      <p class="monk-launch__preview-title">Boot Terminal — same real machine</p>
+      <div id="monk-preview"></div>
+    </section>
+  </main>
+
+  <footer class="monk-launch__foot">
+    <span>MONK OS — a real Linux machine, booted in your browser.</span>
+    <span>Your commands never leave this device.</span>
+  </footer>
+
+  <script src="js/sound.js"></script>
+  <script src="js/emulator.js"></script>
+  <script>
+    (function () {
+      var launchBtn = document.getElementById('monk-launch-btn');
+      var previewBtn = document.getElementById('monk-preview-btn');
+      var previewWrap = document.getElementById('monk-preview-wrap');
+      var previewBox = document.getElementById('monk-preview');
+
+      function unavailable() {
+        window.alert('The emulator module could not load. Please refresh the page and try again.');
+      }
+
+      launchBtn.addEventListener('click', function () {
+        if (!window.MonkOS) { unavailable(); return; }
+        previewWrap.hidden = true;
+        window.MonkOS.launch();
+      });
+
+      previewBtn.addEventListener('click', function () {
+        if (!window.MonkOS) { unavailable(); return; }
+        previewWrap.hidden = false;
+        window.MonkOS.preview(previewBox);
+        previewWrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      document.addEventListener('monkos:stopped', function (ev) {
+        if (ev.detail && ev.detail.mode === 'preview') previewWrap.hidden = true;
+      });
+    })();
+  </script>
+</body>
+</html>
