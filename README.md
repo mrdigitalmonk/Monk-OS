@@ -6,8 +6,8 @@
 
 **A Digital Monk Creation · Developed by RiTik JhA**
 
-[![Live](https://img.shields.io/badge/LIVE-monk--os--eight.vercel.app-00D9F5?style=for-the-badge)](https://monk-os-eight.vercel.app)
-[![Portfolio](https://img.shields.io/badge/Portfolio-Digital%20Monk-7654E8?style=for-the-badge)](https://digital-monk-six.vercel.app)
+[![Live](assets/badges/live-monk-os-eight-vercel-app.svg)](https://monk-os-eight.vercel.app)
+[![Portfolio](assets/badges/portfolio-digital-monk.svg)](https://digital-monk-six.vercel.app)
 
 **▶ Live:** https://monk-os-eight.vercel.app
 **Portfolio:** https://digital-monk-six.vercel.app
